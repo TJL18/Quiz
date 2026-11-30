@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eco Quiz Cabinet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0a14;--pn:#151322;--pn2:#0f0e1a;--ln:#2a2740;--pk:#ff2e7e;--gr:#19f5c0;--yl:#ffd23f;--tx:#e9e8f2;--mu:#8b89a6;--rd:#ff3b4e;
+--px:'Press Start 2P','Courier New',monospace;--mo:'JetBrains Mono',ui-monospace,monospace;--sa:Inter,system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);color:var(--tx);font:16px/1.5 var(--sa)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:4px;padding:22px 28px}
+.hd{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-color:rgba(255,46,126,.45);background:#13111f}
+.hd .t{flex:1;min-width:260px}
+.ey{font:12px var(--mo);letter-spacing:.14em;color:var(--gr);text-transform:uppercase}
+h1,h2{font-family:var(--px);margin:6px 0 0;font-weight:400;line-height:1.25}
+h1{font-size:clamp(20px,3.4vw,38px)} h2{font-size:clamp(16px,2.2vw,24px);margin-bottom:14px}
+.bdg{font:12px var(--mo);letter-spacing:.1em;padding:10px 14px;border:1px solid var(--yl);color:var(--yl);background:#1c1a10}
+button{font:inherit;color:inherit;cursor:pointer}
+.sfx{font:12px var(--mo);letter-spacing:.1em;padding:14px 18px;border:1px solid var(--gr);color:var(--gr);background:#0d2a28}
+.sfx.off{border-color:var(--mu);color:var(--mu);background:transparent}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;margin-top:24px;align-items:start}
+.pn-l{border-color:rgba(255,46,126,.35)} .pn-r{border-color:rgba(25,245,192,.35);background:#101a20}
+.ru{border:1px solid var(--ln);background:var(--pn2);padding:14px 18px;margin:12px 0;display:flex;gap:12px}
+.ru b{font:700 12px var(--mo);color:var(--pk);white-space:nowrap;padding-top:4px}
+.ru i{font-style:normal;color:var(--gr);margin-right:4px}
+.lb{font:12px var(--mo);letter-spacing:.14em;color:var(--mu);text-transform:uppercase;margin:20px 0 10px}
+.pace{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pace button{background:var(--pn2);border:1px solid var(--ln);padding:14px 8px;text-align:center}
+.pace button b{display:block;font-size:14px}.pace button span{font:12px var(--mo);color:var(--mu)}
+.pace button.on{border-color:var(--gr);box-shadow:0 0 14px rgba(25,245,192,.3)}.pace button.on b{color:var(--gr)}
+.go{margin-top:24px;font:700 14px var(--mo);letter-spacing:.14em;padding:18px 30px;border:1px solid var(--gr);color:var(--gr);background:#0d2a28}
+.go:hover,.nx:hover{box-shadow:0 0 14px rgba(25,245,192,.4)}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cell{border:1px solid var(--ln);background:var(--pn2);padding:16px 18px}
+.cell small,.sc small{display:block;font:12px var(--mo);letter-spacing:.14em;color:var(--mu);text-transform:uppercase}
+.cell strong,.sc strong{display:block;font:22px var(--px);margin-top:12px}
+.mast{margin-top:12px;border:1px solid var(--ln);background:var(--pn2);padding:18px}
+.mast .h{display:flex;justify-content:space-between;font:12px var(--mo);letter-spacing:.14em;color:var(--mu);margin-bottom:12px}
+.mg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mg span{border:1px solid var(--ln);text-align:center;font:12px var(--mo);padding:5px 0;color:var(--mu)}
+.mg span.on{border-color:var(--gr);color:#06231e;background:var(--gr)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.sc{border:1px solid var(--ln);background:var(--pn);padding:16px 20px;border-radius:4px}
+.sc small:last-child{margin-top:6px;letter-spacing:.06em}
+.sc.hp{border-color:rgba(255,46,126,.35)}.sc.tm{border-color:rgba(25,245,192,.4)}
+.hs{display:flex;gap:6px;margin-top:10px}.hs svg{width:28px;height:24px;fill:var(--pk)}.hs svg.x{fill:#3a3650}
+.bar{height:6px;background:#1d2a2e;margin-top:14px}.bar i{display:block;height:100%;background:var(--gr);transition:width .1s linear}
+.q{margin-top:24px;border-color:#3a3d52}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--ln)}
+.tier{font:12px var(--mo);letter-spacing:.12em;color:var(--yl);border:1px solid var(--yl);padding:9px 12px;text-transform:uppercase}
+.cb{font:12px var(--mo);letter-spacing:.1em;color:var(--mu)}.cb b{color:var(--yl)}
+.qt{font-size:clamp(18px,2.2vw,26px);font-weight:600;margin:24px 0}
+.op{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--pn2);border:1px solid var(--ln);padding:18px 20px;margin-bottom:12px;font-size:18px}
+.op:not([disabled]):hover{border-color:var(--gr)}
+.op em{font:700 13px var(--mo);font-style:normal;color:var(--gr);border:1px solid #1f6b5e;background:#0d2a28;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.op span{flex:1}.op u{font:700 12px var(--mo);letter-spacing:.1em;text-decoration:none;color:var(--gr)}
+.op[disabled]{cursor:default;color:var(--mu)}
+.op.ok{border-color:var(--gr);background:#0d2f2a;color:var(--tx)}.op.ok em{background:var(--gr);color:#06231e}
+.op.no{border-color:var(--rd);background:#2a1119;color:var(--tx)}.op.no em{background:var(--rd);color:#fff;border-color:var(--rd)}.op.no u{color:var(--rd)}
+.fb{margin-top:24px;border:1px solid var(--gr);padding:22px 28px;background:var(--pn2)}
+.fb.bad{border-color:rgba(255,59,78,.5);background:#17101a}
+.fb .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fb h3{font:clamp(16px,2.2vw,24px) var(--px);margin:0;color:var(--gr)}.fb.bad h3{color:var(--rd)}
+.pts{font:700 13px var(--mo);color:var(--yl)}
+.ca{margin:18px 0;border-left:3px solid var(--gr);background:#12303a;padding:12px 18px;font-size:18px}
+.ca small{display:block;font:12px var(--mo);letter-spacing:.14em;color:var(--gr);margin-bottom:4px}
+.dx small{display:block;font:12px var(--mo);letter-spacing:.14em;color:var(--mu);margin-bottom:6px}
+.dx p{margin:0;font-size:18px;max-width:80ch}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.ft small{font:12px var(--mo);letter-spacing:.08em;color:var(--mu)}
+.nx{font:700 14px var(--mo);letter-spacing:.14em;padding:18px 26px;border:1px solid var(--gr);color:var(--gr);background:#0d2a28}
+.res{text-align:center;padding:40px 20px}.res .big{font:clamp(32px,6vw,56px) var(--px);color:var(--yl);margin:20px 0}
+.res p{color:var(--mu);margin:6px 0}.res .go{margin:12px 8px 0}
+button:focus-visible{outline:2px solid var(--yl);outline-offset:2px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.box{padding:18px}}
+</style></head><body><div class="wrap">
+<div class="box hd"><svg width="48" height="48" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x=".5" y=".5" width="9" height="9" fill="#0d2a28" stroke="#19f5c0"/><rect x="2.5" y="3" width="1.5" height="2" fill="#19f5c0"/><rect x="6" y="3" width="1.5" height="2" fill="#19f5c0"/><rect x="3" y="6.5" width="4" height="1" fill="#19f5c0"/></svg>
+<div class="t"><div class="ey">1P Arcade Edition · Digital Carbon Edition</div><h1>Eco Quiz Cabinet</h1></div>
+<div class="bdg">15 STAGES · SHUFFLED</div><button class="sfx" id="sfx">SFX: ON</button></div>
+<div id="app"></div></div>
+<script>
+const D=[
+["Watching a YouTube video on your phone also creates a carbon footprint. Why?","Data has to be stored, processed and sent across networks to your device, and each stage uses electricity that may generate emissions",["Emissions arise only from charging the phone battery, because the network and servers use almost no electricity","Emissions arise only at the data centre, because networks and devices use negligible electricity","Emissions arise only when a video is uploaded, not when it is watched"],2,"Video passes through data centres, networks and your device, and each stage needs electricity. If that electricity comes from a source that generates emissions, it adds to your carbon footprint."],
+["Why are data centres an important source of digital carbon footprint?","They need electricity to run servers, storage and networking equipment, and also to power cooling systems",["They need electricity to run servers and storage, but their cooling relies on natural airflow","They use electricity mainly when new data is uploaded and very little while idle","They use electricity only for servers, since storage and networking run on users’ devices"],0,"Data centres store, process and manage huge amounts of digital information. Servers, storage, networking equipment and cooling systems all consume electricity."],
+["Xiao Ming’s phone holds thousands of old screenshots and duplicate photos he no longer needs. Which statement describes this best?","It is mainly digital waste, because the issue is stored data that is no longer useful",["It is mainly a digital carbon footprint issue, because the issue is greenhouse gas emitted by the phone","It is mainly excessive streaming, because duplicate photos are downloaded again and again","It is mainly network congestion, because stored files slow down the mobile network"],1,"Digital waste means digital files and data that are no longer useful but are still stored or created. Digital carbon footprint focuses on greenhouse gas emissions."],
+["Why is it recommended to turn off unnecessary video autoplay when using social media?","It plays videos you did not choose, adding data transfer and processing for content you may not even watch",["It makes videos buffer for longer, which gradually damages the phone battery","It forces the phone to use a higher resolution than the screen supports","It lets the platform collect more information about what you watch"],3,"Autoplay transfers and processes video data even when you did not really want to watch, causing unnecessary data traffic and electricity consumption."],
+["Which small habit most directly reduces unnecessary electricity use?","Switching the television off when nobody is watching",["Turning the volume down when nobody is watching","Muting the television and leaving it on in the background","Switching the television to standby picture mode and leaving it on all day"],1,"Electronic devices consume electricity while running, even when nobody is using them, so switching them off when not needed is the most direct step."],
+["A phone is fully charged but stays plugged into the charger overnight. Which statement about this habit is correct?","Keeping a device connected to a charger unnecessarily can increase electricity consumption",["Once the battery shows 100%, the charger draws no electricity, so it makes no difference","Charging overnight is cleaner than charging during the day, because night-time electricity has lower emissions","It only matters for laptops, because phone chargers are too small to count"],2,"Keeping devices connected to chargers unnecessarily is one of the habits that can increase electricity consumption."],
+["A phone sits on a desk with its screen on while nobody is looking at it. Which action is the right way to handle this?","Lower the brightness and set a short screen timeout so the screen turns off after inactivity",["Keep the brightness at maximum so the phone is ready to read instantly","Lower the brightness, but disable the screen timeout so the screen never turns off","Set a short screen timeout, but raise the brightness to maximum for quick reading"],0,"Lowering brightness can reduce the electricity used by many displays, and a screen timeout lets the screen turn off after a short period of inactivity."],
+["A colleague needs a file, and your file is large. Which approach is the right one?","Where appropriate, share a link to the file instead of sending large attachments again and again",["Compress the file and send it as a separate attachment to each person","Send it to one person and ask them to forward it to the rest of the team","Send the file again whenever someone says they cannot find it"],3,"Sharing a link avoids repeatedly transferring multiple large copies. It is also worth checking whether the recipient already has the file."],
+["You only need to listen to an online meeting and do not need to show your face. What is the right thing to do?","Turn off your video or use audio only when video is not needed, and close the meeting when it ends",["Keep your video on but mute your microphone, since audio is what uses data","Turn off your video, but leave the meeting window open afterwards in case it restarts","Always keep video on, because it prevents the need for follow-up meetings"],1,"Audio communication may need less data transfer than video, depending on the service and connection. Meetings should also be closed once they are no longer needed."],
+["Someone says, \"Dark mode saves a lot of power on every phone.\" How accurate is this?","Not fully: dark mode can lower energy use on OLED/AMOLED screens, but not necessarily on traditional LCD screens",["Not fully: dark mode lowers energy use on traditional LCD screens, but not on OLED/AMOLED screens","Fully accurate: dark mode lowers energy use equally on all screen types if the brightness is unchanged","Not fully: dark mode only saves power when battery saver mode is also switched on"],2,"On OLED/AMOLED screens, dark pixels use less power. On traditional LCD screens the backlight usually does not drop in the same way when the image is darker."],
+["People online often claim that \"one AI prompt produces X grams of carbon.\" Which statement about this claim is correct?","It is inaccurate: energy use varies widely with the model, task complexity, hardware, data centre efficiency and electricity source",["It is accurate for each AI service, though the figure differs from one service to another","It is accurate for text prompts, but varies for images and videos","It is roughly accurate, because emissions depend mainly on the length of the prompt"],0,"AI usage does not have one fixed carbon footprint per request. Different services and tasks have very different energy needs, so it is inaccurate to say every prompt produces a specific amount of carbon."],
+["Someone says, \"I deleted 100 photos from the cloud, so I saved XX grams of carbon.\" Which response is correct?","The real impact of deleting individual files is hard to measure, so cleaning files is a good habit rather than a guaranteed saving",["The saving is real, but only if the deleted files total more than about 1 GB","The saving is real, but only if every backup copy of the photos is also removed","The saving is small but can be calculated exactly from file size and storage energy use"],3,"Cloud systems may use shared storage, backups and complex data management, so deleting a few files cannot be converted into an exact carbon saving."],
+["\"Downloading a video first is always more eco-friendly than streaming it.\" What is wrong with this statement?","Downloading is not automatically greener; emissions also depend on the device, network, data centre efficiency, viewing time and electricity source",["Downloading is only greener over Wi-Fi, and never over mobile data","Downloading is not greener, because it avoids data centres entirely and moves the load to the home network","Downloading is always greener as long as the file is deleted after viewing"],1,"Video emissions depend on several factors together. You cannot judge by download versus streaming alone, nor by resolution or data volume alone."],
+["\"Closing all background apps will definitely save a lot of phone power.\" Which assessment is correct?","It can help reduce unnecessary device activity, but the effect varies by device and app",["It always saves a large amount of power on every device, so it should be done constantly","It has no effect, because phones already suspend background apps automatically","It only helps for social media apps, and has no effect for any other kind of app"],2,"Closing unused apps can help reduce unnecessary device activity, although the effect varies by device and application."],
+["Watching the same one-hour video in different regions may produce different carbon emissions. Which of the following best explains this?","The electricity may be generated in different ways, which affects how much emission results from the same use",["The video file is encoded differently in each region, which changes how much power the screen needs","Videos are compressed more heavily in some regions, so they always use less electricity there","Phone screens in some regions are built to consume more power per hour"],0,"Emissions from electricity use depend on how the electricity is produced. Reducing usage may reduce emissions, again depending on the electricity source."]
+].map((d,i)=>{const o=[...d[2]];o.splice(d[3],0,d[1]);return{id:i,q:d[0],o,a:d[3],x:d[4]}});
+const TIERS=["Tier 1 · Foundations","Tier 2 · Daily habits","Tier 3 · Systems & myths"],K="ecoquiz.v1";
+let R={high:0,total:0,streak:0,runs:0,mastered:[],pace:25,sfx:true},S,tm,ac;
+try{Object.assign(R,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}};
+const $=s=>document.querySelector(s),p4=n=>String(n).padStart(4,"0"),p2=n=>String(n).padStart(2,"0");
+const L="ABCD",app=$("#app"),sfx=$("#sfx");
+function beep(f,d,t="square",w=0){if(!R.sfx)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.06,ac.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+w+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+w);o.stop(ac.currentTime+w+d)}catch(e){}}
+const sOk=()=>{beep(660,.1);beep(990,.18,"square",.1)},sBad=()=>{beep(180,.3,"sawtooth")},sEnd=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.15,"square",i*.12));
+function setSfx(){sfx.textContent="SFX: "+(R.sfx?"ON":"OFF");sfx.classList.toggle("off",!R.sfx)}
+sfx.onclick=()=>{R.sfx=!R.sfx;setSfx();save();beep(880,.08)};setSfx();
+const heart=on=>`<svg class="${on?"":"x"}" viewBox="0 0 7 6" shape-rendering="crispEdges"><path d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/></svg>`;
+function home(){clearInterval(tm);S=null;
+const m=new Set(R.mastered);
+app.innerHTML=`<div class="grid"><div class="box pn-l"><div class="ey">Insert coin · Mission briefing</div><h2>Test Your Digital Footprint IQ</h2>
+<p style="font-size:19px;margin:0 0 18px">Every stream, AI prompt, cloud backup, and idle screen draws power across devices, networks, and data centres. Clear all 15 randomized arcade stages before your shield hearts run out.</p>
+<div class="ru"><b><i>01</i>SHUFFLE</b><span>All 15 questions are dealt in a new random order on every cabinet run.</span></div>
+<div class="ru"><b><i>02</i>TIMER</b><span>Beat the countdown clock on each stage for speed bonus points. Time-outs cost 1 Heart.</span></div>
+<div class="ru"><b><i>03</i>DEBRIEF</b><span>Wrong answers immediately reveal the correct choice and the full carbon explanation.</span></div>
+<div class="ru"><b><i>04</i>HEALTH</b><span>You start each run with 4 Shield Hearts. Score, streaks, and cleared stages save permanently.</span></div>
+<div class="lb">Select countdown timer pace</div>
+<div class="pace">${[["Casual",35],["Arcade",25],["Turbo",15]].map(([n,s])=>`<button data-p="${s}" class="${R.pace==s?"on":""}"><b>${n}</b><span>${s} SEC / Q</span></button>`).join("")}</div>
+<button class="go" id="go">START CABINET RUN →</button></div>
+<div class="box pn-r"><div class="ey">Cabinet memory bank</div><h2>Lifetime Records</h2>
+<div class="rec"><div class="cell"><small>High score</small><strong style="color:var(--pk)">${R.high}</strong></div><div class="cell"><small>Total points</small><strong style="color:var(--gr)">${R.total}</strong></div><div class="cell"><small>Best streak</small><strong style="color:var(--gr)">${R.streak}x</strong></div><div class="cell"><small>Runs played</small><strong style="color:var(--pk)">${R.runs}</strong></div></div>
+<div class="mast"><div class="h"><span>QUESTIONS MASTERED</span><span>${m.size} / 15</span></div><div class="mg">${D.map(d=>`<span class="${m.has(d.id)?"on":""}">${p2(d.id+1)}</span>`).join("")}</div></div></div></div>`;
+app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{R.pace=+b.dataset.p;save();home()});
+$("#go").onclick=start}
+function start(){const a=[...D];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
+S={ord:a,i:0,score:0,hp:4,streak:0,best:0,ok:0,lock:false,left:R.pace};beep(440,.1);beep(880,.15,"square",.1);show()}
+function show(){const d=S.ord[S.i];S.lock=false;S.left=R.pace;
+app.innerHTML=`<div class="stats"><div class="sc" style="border-color:rgba(255,46,126,.35)"><small>Score / Best</small><strong id="sc" style="color:var(--pk)"></strong><small id="bs"></small></div>
+<div class="sc hp"><small>Shield health</small><div class="hs" id="hs"></div><small id="hpt" style="margin-top:8px"></small></div>
+<div class="sc"><small>Stage progress</small><strong>${p2(S.i+1)} <span style="color:var(--mu)">/</span> 15</strong><small id="okc"></small></div>
+<div class="sc tm"><small>Countdown</small><strong id="cd" style="color:var(--gr)"></strong><div class="bar"><i id="br"></i></div></div></div>
+<div class="box q"><div class="qh"><span class="tier">${TIERS[d.id/5|0]}</span><span class="cb">COMBO STREAK: <b id="cs"></b></span></div>
+<div class="qt">${d.q}</div><div id="ops">${d.o.map((t,i)=>`<button class="op" data-i="${i}"><em>${L[i]}</em><span>${t}</span></button>`).join("")}</div><div id="fb"></div></div>`;
+app.querySelectorAll(".op").forEach(b=>b.onclick=()=>ans(+b.dataset.i));hud();
+clearInterval(tm);const t0=Date.now();tm=setInterval(()=>{S.left=R.pace-(Date.now()-t0)/1000;if(S.left<=0){S.left=0;tick();ans(-1)}else tick()},100);tick()}
+function hud(){$("#sc").textContent=p4(S.score);$("#bs").textContent="BEST: "+p4(Math.max(R.high,S.score));$("#hs").innerHTML=[0,1,2,3].map(i=>heart(i<S.hp)).join("");$("#hpt").textContent=S.hp+" / 4 HP";$("#okc").textContent=S.ok+" CORRECT";$("#cs").textContent=S.streak+"X"}
+function tick(){const e=$("#cd");if(!e)return;e.textContent=Math.ceil(S.left)+"s";$("#br").style.width=S.left/R.pace*100+"%";if(S.left<6)e.style.color="var(--rd)"}
+function ans(i){if(S.lock)return;S.lock=true;clearInterval(tm);const d=S.ord[S.i],right=i===d.a;let pts=0;
+if(right){S.streak++;S.ok++;S.best=Math.max(S.best,S.streak);pts=100+Math.round(S.left/R.pace*80)+Math.min(S.streak,5)*4;S.score+=pts;R.total+=pts;if(!R.mastered.includes(d.id))R.mastered.push(d.id);R.streak=Math.max(R.streak,S.best);sOk()}
+else{S.hp--;S.streak=0;sBad()}
+R.high=Math.max(R.high,S.score);save();
+app.querySelectorAll(".op").forEach((b,k)=>{b.disabled=true;if(k===d.a){b.classList.add("ok");b.insertAdjacentHTML("beforeend","<u>CORRECT ANSWER</u>")}else if(k===i){b.classList.add("no");b.insertAdjacentHTML("beforeend","<u>YOUR PICK</u>")}});
+const last=S.i>=14||S.hp<=0;
+$("#fb").innerHTML=`<div class="fb ${right?"":"bad"}"><div class="r"><h3>${right?"STAGE CLEARED!":(i<0?"TIME EXPIRED":"WRONG ANSWER")+" — SHIELD -1 HP"}</h3><span class="pts">${right?"+"+pts:0} PTS</span></div>
+<div class="ca"><small>CORRECT ANSWER</small>${L[d.a]}. ${d.o[d.a]}</div><div class="dx"><small>CARBON DIAGNOSTIC EXPLANATION</small><p>${d.x}</p></div>
+<div class="ft"><small>KEYS: [1-4] OR [A-D] TO ANSWER · [ENTER] FOR NEXT</small><button class="nx" id="nx">${last?"SEE RESULTS":"NEXT STAGE"} →</button></div></div>`;
+$("#nx").onclick=next;$("#nx").focus();hud();$("#fb").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function next(){if(S.i>=14||S.hp<=0)return end();S.i++;show();window.scrollTo(0,0)}
+function end(){R.runs++;R.high=Math.max(R.high,S.score);save();sEnd();const win=S.hp>0&&S.ok===15,n=S.i+1;
+const rk=S.ok>=14?"Carbon Champion":S.ok>=10?"Eco Expert":S.ok>=6?"Green Learner":"Fresh Recruit";
+app.innerHTML=`<div class="box res" style="margin-top:24px"><div class="ey">${S.hp<=0?"Game over · shield depleted":"Run complete"}</div><h2>${win?"PERFECT RUN!":rk}</h2><div class="big">${p4(S.score)}</div>
+<p>${S.ok} / 15 correct · best streak ${S.best}x · ${S.hp} / 4 HP left</p><p>Stages played: ${n} · High score: ${R.high}</p>
+<button class="go" id="again">PLAY AGAIN →</button><button class="go" id="menu" style="color:var(--tx);border-color:var(--mu);background:transparent">MAIN MENU</button></div>`;
+$("#again").onclick=start;$("#menu").onclick=home}
+document.addEventListener("keydown",e=>{if(!S){if(e.key==="Enter"&&$("#go"))start();return}
+if(S.lock){if(e.key==="Enter"&&document.activeElement.id!=="nx"&&$("#nx"))next();return}
+const k=e.key.toLowerCase(),i="1234".indexOf(k)>=0?"1234".indexOf(k):"abcd".indexOf(k);if(i>=0&&$("#ops"))ans(i)});
+home();
+</script></body></html>
