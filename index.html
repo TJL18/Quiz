@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="neon_noir">
+  <title>Eco Quiz Cabinet — Retro 8-Bit Digital Carbon Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Neon Noir palette & surfaces */
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+
+      /* Text */
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+
+      /* Lines */
+      --outline: #5a5068;
+      --outline-variant: #302840;
+
+      /* Neon accents */
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --on-secondary: #00201a;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+
+      /* Data series */
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+
+      /* 2. Arcade typography adaptation */
+      --font-headline: 'Press Start 2P', monospace;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
+      --glow-tertiary: 0 0 16px color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --glow-error: 0 0 16px color-mix(in srgb, var(--error) 40%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      --cyan-border: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+      --cyan-border-lit: 1px solid color-mix(in srgb, var(--secondary) 65%, transparent);
+      --tertiary-border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      --error-border: 1px solid color-mix(in srgb, var(--error) 55%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --cyan-inset: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --error-inset: inset 0 0 14px color-mix(in srgb, var(--error) 14%, transparent);
+      --glow-line: drop-shadow(0 0 4px currentColor);
+      --scanlines: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px
+      );
+      --bezel-border: 2px solid var(--outline);
+      --bezel-shadow: inset 0 0 24px color-mix(in srgb, var(--secondary) 8%, transparent);
+
+      /* 3. Shared tokens */
+      --positive: #00ffcc;
+      --warning: #ffe04a;
+      --focus: #00ffcc;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.35rem, 1.05rem + 1.4vw, 2.05rem);
+      --headline-size: clamp(1.05rem, 0.9rem + 0.55vw, 1.35rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      min-height: 100vh;
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: 0;
+      max-width: 980px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Arcade Cabinet Top Marquee */
+    .cabinet-marquee {
+      background: var(--surface-container);
+      border: var(--neon-border-lit);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .pixel-emblem {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      color: var(--secondary);
+      filter: var(--glow-line);
+    }
+
+    .marquee-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .cabinet-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .marquee-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .sfx-toggle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border: var(--cyan-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .sfx-toggle:hover {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+    .sfx-toggle[aria-pressed="false"] {
+      color: var(--on-surface-variant);
+      border-color: var(--outline);
+    }
+
+    .cabinet-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      border: var(--tertiary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+    }
+
+    /* Neon Panels */
+    .neon-panel {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .neon-panel.is-cyan {
+      border: var(--cyan-border);
+      box-shadow: var(--cyan-inset);
+    }
+
+    /* Buttons */
+    .btn-neon {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-neon:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      text-shadow: var(--glow-text);
+    }
+    .btn-neon:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-neon:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-neon.is-cyan {
+      color: var(--secondary);
+      border: var(--cyan-border-lit);
+    }
+    .btn-neon.is-cyan:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    /* Screen Switching */
+    .screen {
+      display: none;
+    }
+    .screen.is-active {
+      display: grid;
+      gap: var(--space-lg);
+      animation: stageEnter var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes stageEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Home / Attract Layout (Asymmetric 2-col) */
+    .attract-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .lede {
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .rules-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .rule-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .rule-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .rule-text {
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    /* Timer Pace Selector */
+    .pace-fieldset {
+      border: none;
+      margin: 0 0 var(--space-lg);
+      padding: 0;
+    }
+    .pace-legend {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .pace-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .pace-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pace-btn strong {
+      font-size: 0.82rem;
+      color: var(--on-surface);
+    }
+    .pace-btn:hover {
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+    .pace-btn[aria-pressed="true"] {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+    .pace-btn[aria-pressed="true"] strong {
+      color: var(--secondary);
+    }
+
+    /* Lifetime Cabinet Records Card */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      display: block;
+    }
+
+    .stat-value.is-pink {
+      color: var(--primary);
+    }
+
+    .stat-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Mastery Matrix (15 pixel LEDs) */
+    .mastery-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .mastery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .mastery-dots {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .mastery-dot {
+      height: 24px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mastery-dot.is-cleared {
+      border-color: var(--secondary);
+      background: color-mix(in srgb, var(--secondary) 16%, var(--surface-container));
+      color: var(--secondary);
+    }
+
+    /* Gameplay HUD */
+    .hud-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .hud-tile {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .hud-tile.is-cyan {
+      border: var(--cyan-border);
+      box-shadow: var(--cyan-inset);
+    }
+
+    .hud-value {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .hud-value.is-pink { color: var(--primary); text-shadow: var(--glow-text); }
+    .hud-value.is-cyan { color: var(--secondary); text-shadow: var(--glow-text); }
+    .hud-value.is-warn { color: var(--tertiary); text-shadow: var(--glow-text); }
+    .hud-value.is-danger { color: var(--error); text-shadow: var(--glow-text); }
+
+    .hearts-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 26px;
+    }
+
+    .pixel-heart {
+      width: 24px;
+      height: 22px;
+      color: var(--primary);
+      filter: var(--glow-line);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .pixel-heart.is-lost {
+      color: var(--outline);
+      filter: none;
+      opacity: 0.4;
+      transform: scale(0.9);
+    }
+
+    /* Timer Progress Bar */
+    .timer-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--secondary);
+      transform-origin: left center;
+      transition: transform 250ms linear, background-color var(--dur-micro) var(--ease-out);
+    }
+    .timer-fill.is-warn { background: var(--tertiary); }
+    .timer-fill.is-danger { background: var(--error); }
+
+    /* Stage Play Area */
+    .stage-cabinet {
+      container-type: inline-size;
+      background: var(--surface-container);
+      border: var(--bezel-border);
+      box-shadow: var(--bezel-shadow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    @container (max-width: 520px) {
+      .stage-meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .feedback-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .tier-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--cyan-border);
+      color: var(--secondary);
+    }
+    .tier-badge.is-hard {
+      border: var(--tertiary-border);
+      color: var(--tertiary);
+    }
+
+    .streak-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .streak-readout strong {
+      color: var(--tertiary);
+    }
+
+    .question-text {
+      font-family: var(--font-body);
+      font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .option-key {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      background: var(--surface-container);
+      flex-shrink: 0;
+    }
+
+    .option-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-correct {
+      background: color-mix(in srgb, var(--secondary) 12%, var(--surface-container-low));
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .option-btn.is-correct .option-status {
+      color: var(--secondary);
+    }
+
+    .option-btn.is-wrong {
+      background: color-mix(in srgb, var(--error) 14%, var(--surface-container-low));
+      border-color: var(--error);
+      box-shadow: var(--glow-error);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .option-btn.is-wrong .option-status {
+      color: var(--error);
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* Immediate Diagnostic Feedback Panel */
+    .feedback-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      gap: var(--space-md);
+      animation: stageEnter var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-visible {
+      display: grid;
+    }
+    .feedback-panel.is-right {
+      border: var(--cyan-border-lit);
+      box-shadow: var(--cyan-inset);
+    }
+    .feedback-panel.is-wrong {
+      border: var(--error-border);
+      box-shadow: var(--error-inset);
+    }
+
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .feedback-verdict {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .feedback-verdict.is-right {
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+    .feedback-verdict.is-wrong {
+      color: var(--error);
+      text-shadow: var(--glow-text);
+    }
+
+    .feedback-points {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .correct-answer-callout {
+      background: color-mix(in srgb, var(--secondary) 10%, var(--surface-container));
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .correct-answer-callout .callout-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .correct-answer-callout p {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .explanation-box {
+      max-width: 68ch;
+    }
+    .explanation-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .explanation-text {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+
+    .keyboard-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Summary / Debrief Screen */
+    .summary-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .rank-badge-box {
+      background: var(--surface-container-low);
+      border: var(--neon-border-lit);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: center;
+    }
+
+    .rank-letter {
+      font-family: var(--font-headline);
+      font-size: 2.75rem;
+      line-height: 1.1;
+      color: var(--tertiary);
+      text-shadow: var(--glow-text);
+    }
+
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .review-log {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .review-item {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .review-item.is-missed {
+      border-left-color: var(--error);
+    }
+
+    .review-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .review-q {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .review-ans {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .review-exp {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Footer */
+    .cabinet-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Status toast inline */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .attract-grid,
+      .summary-hero {
+        grid-template-columns: 1fr;
+      }
+      .hud-strip,
+      .summary-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+      .neon-panel,
+      .stage-cabinet {
+        padding: var(--space-md);
+      }
+      .pace-group {
+        grid-template-columns: 1fr;
+      }
+      .option-btn {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .option-status {
+        grid-column: 2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-grid">
+
+      <!-- Cabinet Marquee Header -->
+      <header class="cabinet-marquee">
+        <div class="brand-cluster">
+          <svg class="pixel-emblem" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="4" y="1" width="8" height="1"/>
+            <rect x="2" y="2" width="2" height="1"/>
+            <rect x="12" y="2" width="2" height="1"/>
+            <rect x="1" y="3" width="1" height="10"/>
+            <rect x="14" y="3" width="1" height="10"/>
+            <rect x="2" y="13" width="2" height="1"/>
+            <rect x="12" y="13" width="2" height="1"/>
+            <rect x="4" y="14" width="8" height="1"/>
+            <rect x="4" y="4" width="3" height="3"/>
+            <rect x="9" y="5" width="3" height="2"/>
+            <rect x="5" y="9" width="6" height="2"/>
+            <rect x="4" y="8" width="1" height="1"/>
+            <rect x="11" y="8" width="1" height="1"/>
+          </svg>
+          <div>
+            <p class="marquee-kicker">1P ARCADE EDITION · DIGITAL CARBON EDITION</p>
+            <h1 class="cabinet-title">Eco Quiz Cabinet</h1>
+          </div>
+        </div>
+        <div class="marquee-controls">
+          <span class="cabinet-badge">15 STAGES · SHUFFLED</span>
+          <button type="button" id="sfx-toggle-btn" class="sfx-toggle" aria-pressed="true" onclick="toggleSfx()">
+            <span id="sfx-label">SFX: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- SCREEN 1: HOMEPAGE / ATTRACT SCREEN -->
+        <section id="screen-home" class="screen is-active" aria-labelledby="home-heading">
+          <div class="attract-grid">
+            <div class="neon-panel">
+              <p class="kicker">INSERT COIN · MISSION BRIEFING</p>
+              <h2 id="home-heading" class="section-heading">Test Your Digital Footprint IQ</h2>
+              <p class="lede">
+                Every stream, AI prompt, cloud backup, and idle screen draws power across devices, networks, and data centres. Clear all 15 randomized arcade stages before your shield hearts run out.
+              </p>
+
+              <ul class="rules-list">
+                <li class="rule-item">
+                  <span class="rule-tag">01 · SHUFFLE</span>
+                  <p class="rule-text">All 15 questions are dealt in a new random order on every cabinet run.</p>
+                </li>
+                <li class="rule-item">
+                  <span class="rule-tag">02 · TIMER</span>
+                  <p class="rule-text">Beat the countdown clock on each stage for speed bonus points. Time-outs cost 1 Heart.</p>
+                </li>
+                <li class="rule-item">
+                  <span class="rule-tag">03 · DEBRIEF</span>
+                  <p class="rule-text">Wrong answers immediately reveal the correct choice and the full carbon explanation.</p>
+                </li>
+                <li class="rule-item">
+                  <span class="rule-tag">04 · HEALTH</span>
+                  <p class="rule-text">You start each run with 4 Shield Hearts. Score, streaks, and cleared stages save permanently.</p>
+                </li>
+              </ul>
+
+              <fieldset class="pace-fieldset">
+                <legend class="pace-legend">Select Countdown Timer Pace</legend>
+                <div class="pace-group" role="group" aria-label="Countdown timer pace">
+                  <button type="button" class="pace-btn" data-pace="35" aria-pressed="false" onclick="selectPace(35)">
+                    <strong>CASUAL</strong>
+                    <span>35 SEC / Q</span>
+                  </button>
+                  <button type="button" class="pace-btn" data-pace="25" aria-pressed="true" onclick="selectPace(25)">
+                    <strong>ARCADE</strong>
+                    <span>25 SEC / Q</span>
+                  </button>
+                  <button type="button" class="pace-btn" data-pace="15" aria-pressed="false" onclick="selectPace(15)">
+                    <strong>TURBO</strong>
+                    <span>15 SEC / Q</span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <div class="summary-actions">
+                <button type="button" id="start-game-btn" class="btn-neon is-cyan" onclick="startOrResumeGame()">
+                  START CABINET RUN →
+                </button>
+                <span id="home-resume-note" class="inline-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <!-- Right Column: Persistent Lifetime Cabinet Records -->
+            <aside class="neon-panel is-cyan" aria-label="Persistent Arcade Records">
+              <p class="kicker">CABINET MEMORY BANK</p>
+              <h2 class="section-heading">Lifetime Records</h2>
+              <div class="stats-grid">
+                <div class="stat-tile">
+                  <span class="stat-label">HIGH SCORE</span>
+                  <span id="home-high-score" class="stat-value is-pink">0</span>
+                </div>
+                <div class="stat-tile">
+                  <span class="stat-label">TOTAL POINTS</span>
+                  <span id="home-total-score" class="stat-value">0</span>
+                </div>
+                <div class="stat-tile">
+                  <span class="stat-label">BEST STREAK</span>
+                  <span id="home-best-streak" class="stat-value">0</span>
+                </div>
+                <div class="stat-tile">
+                  <span class="stat-label">RUNS PLAYED</span>
+                  <span id="home-runs-played" class="stat-value is-pink">0</span>
+                </div>
+              </div>
+
+              <div class="mastery-panel">
+                <div class="mastery-header">
+                  <span class="stat-label" style="margin-bottom: 0;">QUESTIONS MASTERED</span>
+                  <span id="home-mastered-count" class="stat-caption">0 / 15</span>
+                </div>
+                <div id="mastery-dots" class="mastery-dots" aria-label="15 question mastery indicators"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SCREEN 2: ACTIVE GAMEPLAY -->
+        <section id="screen-play" class="screen" aria-labelledby="stage-question-text">
+          <!-- Arcade HUD -->
+          <div class="hud-strip" role="region" aria-label="Game status HUD">
+            <div class="hud-tile">
+              <span class="stat-label">SCORE / BEST</span>
+              <span id="hud-score" class="hud-value is-pink">0000</span>
+              <span id="hud-best" class="stat-caption">BEST: 0000</span>
+            </div>
+
+            <div class="hud-tile is-cyan">
+              <span class="stat-label">SHIELD HEALTH</span>
+              <div id="hud-hearts" class="hearts-row" aria-label="4 of 4 shield hearts remaining"></div>
+              <span id="hud-hp-text" class="stat-caption">4 / 4 HP</span>
+            </div>
+
+            <div class="hud-tile">
+              <span class="stat-label">STAGE PROGRESS</span>
+              <span id="hud-stage" class="hud-value">01 / 15</span>
+              <span id="hud-accuracy" class="stat-caption">0 CORRECT</span>
+            </div>
+
+            <div class="hud-tile is-cyan">
+              <span class="stat-label">COUNTDOWN</span>
+              <span id="hud-timer" class="hud-value is-cyan">25s</span>
+              <div class="timer-track" aria-hidden="true">
+                <div id="hud-timer-fill" class="timer-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Question Stage -->
+          <div class="stage-cabinet">
+            <div class="stage-meta">
+              <span id="stage-tier-badge" class="tier-badge">TIER 1 · FUNDAMENTALS</span>
+              <span class="streak-readout">COMBO STREAK: <strong id="hud-streak">0x</strong></span>
+            </div>
+
+            <h2 id="stage-question-text" class="question-text">Loading stage...</h2>
+
+            <div id="options-container" class="options-grid" role="group" aria-label="Answer choices"></div>
+
+            <!-- Immediate Diagnostic Feedback Panel -->
+            <div id="feedback-panel" class="feedback-panel" role="status" aria-live="polite">
+              <div class="feedback-header">
+                <h3 id="feedback-verdict" class="feedback-verdict">VERDICT</h3>
+                <span id="feedback-points" class="feedback-points"></span>
+              </div>
+
+              <div id="correct-answer-callout" class="correct-answer-callout">
+                <span class="callout-label">CORRECT ANSWER</span>
+                <p id="correct-answer-text"></p>
+              </div>
+
+              <div class="explanation-box">
+                <span class="explanation-label">CARBON DIAGNOSTIC EXPLANATION</span>
+                <p id="feedback-explanation" class="explanation-text"></p>
+              </div>
+
+              <div class="feedback-actions">
+                <span class="keyboard-hint">KEYS: [1–4] OR [A–D] TO ANSWER · [ENTER] FOR NEXT</span>
+                <button type="button" id="next-stage-btn" class="btn-neon is-cyan" onclick="advanceStage()">
+                  NEXT STAGE →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 3: END OF RUN SUMMARY -->
+        <section id="screen-summary" class="screen" aria-labelledby="summary-heading">
+          <div class="neon-panel">
+            <div class="summary-hero">
+              <div>
+                <p id="summary-kicker" class="kicker">RUN COMPLETE</p>
+                <h2 id="summary-heading" class="section-heading">Cabinet Debrief</h2>
+                <p id="summary-subtitle" class="lede"></p>
+                <div class="summary-actions">
+                  <button type="button" class="btn-neon is-cyan" onclick="startNewRun()">
+                    PLAY ANOTHER RUN →
+                  </button>
+                  <button type="button" class="btn-neon" onclick="goHome()">
+                    CABINET HOME
+                  </button>
+                  <button type="button" class="btn-neon" onclick="exportRunCsv()">
+                    EXPORT LOG (.CSV)
+                  </button>
+                </div>
+              </div>
+
+              <div class="rank-badge-box">
+                <span class="stat-label">ARCADE RANK</span>
+                <span id="summary-rank" class="rank-letter">S</span>
+                <span id="summary-rank-title" class="stat-caption">ECO MASTER</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-metrics">
+            <div class="stat-tile">
+              <span class="stat-label">RUN SCORE</span>
+              <span id="summary-score" class="stat-value is-pink">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">ACCURACY</span>
+              <span id="summary-accuracy" class="stat-value">0 / 15</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">RUN BEST STREAK</span>
+              <span id="summary-streak" class="stat-value">0x</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">ALL-TIME HIGH</span>
+              <span id="summary-high-score" class="stat-value is-pink">0</span>
+            </div>
+          </div>
+
+          <div class="neon-panel is-cyan">
+            <p class="kicker">MISSION LOG</p>
+            <h3 class="section-heading">Stage-by-Stage Review</h3>
+            <div id="summary-review-log" class="review-log"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="cabinet-footer">
+        <span>Eco Quiz Cabinet · Single-Player Arcade Edition</span>
+        <span>Source: Digital Carbon Footprint Quiz (15 Questions &amp; Answer Key)</span>
+      </footer>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        tier: `TIER 1 · FUNDAMENTALS`,
+        question: `Watching a YouTube video on your phone also creates a carbon footprint. Why?`,
+        options: [
+          `Emissions arise only from charging the phone battery, because the network and servers use almost no electricity`,
+          `Emissions arise only at the data centre, because networks and devices use negligible electricity`,
+          `Data has to be stored, processed and sent across networks to your device, and each stage uses electricity that may generate emissions`,
+          `Emissions arise only when a video is uploaded, not when it is watched`
+        ],
+        correctIndex: 2,
+        explanation: `Video passes through data centres, networks and your device, and each stage needs electricity. If that electricity comes from a source that generates emissions, it adds to your carbon footprint.`
+      },
+      {
+        id: 2,
+        tier: `TIER 1 · FUNDAMENTALS`,
+        question: `Why are data centres an important source of digital carbon footprint?`,
+        options: [
+          `They need electricity to run servers, storage and networking equipment, and also to power cooling systems`,
+          `They need electricity to run servers and storage, but their cooling relies on natural airflow`,
+          `They use electricity mainly when new data is uploaded and very little while idle`,
+          `They use electricity only for servers, since storage and networking run on users' devices`
+        ],
+        correctIndex: 0,
+        explanation: `Data centres store, process and manage huge amounts of digital information. Servers, storage, networking equipment and cooling systems all consume electricity.`
+      },
+      {
+        id: 3,
+        tier: `TIER 1 · FUNDAMENTALS`,
+        question: `Xiao Ming's phone holds thousands of old screenshots and duplicate photos he no longer needs. Which statement describes this best?`,
+        options: [
+          `It is mainly a digital carbon footprint issue, because the issue is greenhouse gas emitted by the phone`,
+          `It is mainly digital waste, because the issue is stored data that is no longer useful`,
+          `It is mainly excessive streaming, because duplicate photos are downloaded again and again`,
+          `It is mainly network congestion, because stored files slow down the mobile network`
+        ],
+        correctIndex: 1,
+        explanation: `Digital waste means digital files and data that are no longer useful but are still stored or created. Digital carbon footprint focuses on greenhouse gas emissions.`
+      },
+      {
+        id: 4,
+        tier: `TIER 1 · FUNDAMENTALS`,
+        question: `Why is it recommended to turn off unnecessary video autoplay when using social media?`,
+        options: [
+          `It makes videos buffer for longer, which gradually damages the phone battery`,
+          `It forces the phone to use a higher resolution than the screen supports`,
+          `It lets the platform collect more information about what you watch`,
+          `It plays videos you did not choose, adding data transfer and processing for content you may not even watch`
+        ],
+        correctIndex: 3,
+        explanation: `Autoplay transfers and processes video data even when you did not really want to watch, causing unnecessary data traffic and electricity consumption.`
+      },
+      {
+        id: 5,
+        tier: `TIER 1 · FUNDAMENTALS`,
+        question: `Which small habit most directly reduces unnecessary electricity use?`,
+        options: [
+          `Turning the volume down when nobody is watching`,
+          `Switching the television off when nobody is watching`,
+          `Muting the television and leaving it on in the background`,
+          `Switching the television to standby picture mode and leaving it on all day`
+        ],
+        correctIndex: 1,
+        explanation: `Electronic devices consume electricity while running, even when nobody is using them, so switching them off when not needed is the most direct step.`
+      },
+      {
+        id: 6,
+        tier: `TIER 2 · DAILY HABITS`,
+        question: `A phone is fully charged but stays plugged into the charger overnight. Which statement about this habit is correct?`,
+        options: [
+          `Once the battery shows 100%, the charger draws no electricity, so it makes no difference`,
+          `Charging overnight is cleaner than charging during the day, because night-time electricity has lower emissions`,
+          `Keeping a device connected to a charger unnecessarily can increase electricity consumption`,
+          `It only matters for laptops, because phone chargers are too small to count`
+        ],
+        correctIndex: 2,
+        explanation: `Keeping devices connected to chargers unnecessarily is one of the habits that can increase electricity consumption.`
+      },
+      {
+        id: 7,
+        tier: `TIER 2 · DAILY HABITS`,
+        question: `A phone sits on a desk with its screen on while nobody is looking at it. Which action is the right way to handle this?`,
+        options: [
+          `Lower the brightness and set a short screen timeout so the screen turns off after inactivity`,
+          `Keep the brightness at maximum so the phone is ready to read instantly`,
+          `Lower the brightness, but disable the screen timeout so the screen never turns off`,
+          `Set a short screen timeout, but raise the brightness to maximum for quick reading`
+        ],
+        correctIndex: 0,
+        explanation: `Lowering brightness can reduce the electricity used by many displays, and a screen timeout lets the screen turn off after a short period of inactivity.`
+      },
+      {
+        id: 8,
+        tier: `TIER 2 · DAILY HABITS`,
+        question: `A colleague needs a file, and your file is large. Which approach is the right one?`,
+        options: [
+          `Compress the file and send it as a separate attachment to each person`,
+          `Send it to one person and ask them to forward it to the rest of the team`,
+          `Send the file again whenever someone says they cannot find it`,
+          `Where appropriate, share a link to the file instead of sending large attachments again and again`
+        ],
+        correctIndex: 3,
+        explanation: `Sharing a link avoids repeatedly transferring multiple large copies. It is also worth checking whether the recipient already has the file.`
+      },
+      {
+        id: 9,
+        tier: `TIER 2 · DAILY HABITS`,
+        question: `You only need to listen to an online meeting and do not need to show your face. What is the right thing to do?`,
+        options: [
+          `Keep your video on but mute your microphone, since audio is what uses data`,
+          `Turn off your video or use audio only when video is not needed, and close the meeting when it ends`,
+          `Turn off your video, but leave the meeting window open afterwards in case it restarts`,
+          `Always keep video on, because it prevents the need for follow-up meetings`
+        ],
+        correctIndex: 1,
+        explanation: `Audio communication may need less data transfer than video, depending on the service and connection. Meetings should also be closed once they are no longer needed.`
+      },
+      {
+        id: 10,
+        tier: `TIER 2 · DAILY HABITS`,
+        question: `Someone says, "Dark mode saves a lot of power on every phone." How accurate is this?`,
+        options: [
+          `Not fully: dark mode lowers energy use on traditional LCD screens, but not on OLED/AMOLED screens`,
+          `Fully accurate: dark mode lowers energy use equally on all screen types if the brightness is unchanged`,
+          `Not fully: dark mode can lower energy use on OLED/AMOLED screens, but not necessarily on traditional LCD screens`,
+          `Not fully: dark mode only saves power when battery saver mode is also switched on`
+        ],
+        correctIndex: 2,
+        explanation: `On OLED/AMOLED screens, dark pixels use less power. On traditional LCD screens the backlight usually does not drop in the same way when the image is darker.`
+      },
+      {
+        id: 11,
+        tier: `TIER 3 · SYSTEMS & MYTHS`,
+        question: `People online often claim that "one AI prompt produces X grams of carbon." Which statement about this claim is correct?`,
+        options: [
+          `It is inaccurate: energy use varies widely with the model, task complexity, hardware, data centre efficiency and electricity source`,
+          `It is accurate for each AI service, though the figure differs from one service to another`,
+          `It is accurate for text prompts, but varies for images and videos`,
+          `It is roughly accurate, because emissions depend mainly on the length of the prompt`
+        ],
+        correctIndex: 0,
+        explanation: `AI usage does not have one fixed carbon footprint per request. Different services and tasks have very different energy needs, so it is inaccurate to say every prompt produces a specific amount of carbon.`
+      },
+      {
+        id: 12,
+        tier: `TIER 3 · SYSTEMS & MYTHS`,
+        question: `Someone says, "I deleted 100 photos from the cloud, so I saved XX grams of carbon." Which response is correct?`,
+        options: [
+          `The saving is real, but only if the deleted files total more than about 1 GB`,
+          `The saving is real, but only if every backup copy of the photos is also removed`,
+          `The saving is small but can be calculated exactly from file size and storage energy use`,
+          `The real impact of deleting individual files is hard to measure, so cleaning files is a good habit rather than a guaranteed saving`
+        ],
+        correctIndex: 3,
+        explanation: `Cloud systems may use shared storage, backups and complex data management, so deleting a few files cannot be converted into an exact carbon saving.`
+      },
+      {
+        id: 13,
+        tier: `TIER 3 · SYSTEMS & MYTHS`,
+        question: `"Downloading a video first is always more eco-friendly than streaming it." What is wrong with this statement?`,
+        options: [
+          `Downloading is only greener over Wi-Fi, and never over mobile data`,
+          `Downloading is not automatically greener; emissions also depend on the device, network, data centre efficiency, viewing time and electricity source`,
+          `Downloading is not greener, because it avoids data centres entirely and moves the load to the home network`,
+          `Downloading is always greener as long as the file is deleted after viewing`
+        ],
+        correctIndex: 1,
+        explanation: `Video emissions depend on several factors together. You cannot judge by download versus streaming alone, nor by resolution or data volume alone.`
+      },
+      {
+        id: 14,
+        tier: `TIER 3 · SYSTEMS & MYTHS`,
+        question: `"Closing all background apps will definitely save a lot of phone power." Which assessment is correct?`,
+        options: [
+          `It always saves a large amount of power on every device, so it should be done constantly`,
+          `It has no effect, because phones already suspend background apps automatically`,
+          `It can help reduce unnecessary device activity, but the effect varies by device and app`,
+          `It only helps for social media apps, and has no effect for any other kind of app`
+        ],
+        correctIndex: 2,
+        explanation: `Closing unused apps can help reduce unnecessary device activity, although the effect varies by device and application.`
+      },
+      {
+        id: 15,
+        tier: `TIER 3 · SYSTEMS & MYTHS`,
+        question: `Watching the same one-hour video in different regions may produce different carbon emissions. Which of the following best explains this?`,
+        options: [
+          `The electricity may be generated in different ways, which affects how much emission results from the same use`,
+          `The video file is encoded differently in each region, which changes how much power the screen needs`,
+          `Videos are compressed more heavily in some regions, so they always use less electricity there`,
+          `Phone screens in some regions are built to consume more power per hour`
+        ],
+        correctIndex: 0,
+        explanation: `Emissions from electricity use depend on how the electricity is produced. Reducing usage may reduce emissions, again depending on the electricity source.`
+      }
+    ];
+
+    const MAX_HEALTH = 4;
+    const OPTION_LETTERS = [`A`, `B`, `C`, `D`];
+
+    let appState = {
+      sfxEnabled: true,
+      paceSeconds: 25,
+      lifetime: {
+        highScore: 0,
+        totalScore: 0,
+        bestStreak: 0,
+        runsPlayed: 0,
+        masteredIds: []
+      },
+      activeRun: null,
+      lastCompletedRun: null
+    };
+
+    let timerInterval = null;
+    let timeRemaining = 25;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === `suspended`) {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(freq, duration, type, delay) {
+      if (!appState.sfxEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const start = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || `square`;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.06, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + duration);
+      } catch (e) {
+        // Ignore audio errors when context is unavailable
+      }
+    }
+
+    function playSfx(kind) {
+      if (!appState.sfxEnabled) return;
+      if (kind === `start`) {
+        playTone(440, 0.08, `square`, 0);
+        playTone(554, 0.08, `square`, 0.08);
+        playTone(659, 0.14, `square`, 0.16);
+      } else if (kind === `correct`) {
+        playTone(523, 0.07, `square`, 0);
+        playTone(659, 0.07, `square`, 0.07);
+        playTone(784, 0.14, `square`, 0.14);
+      } else if (kind === `wrong`) {
+        playTone(220, 0.12, `sawtooth`, 0);
+        playTone(155, 0.22, `sawtooth`, 0.12);
+      } else if (kind === `tick`) {
+        playTone(880, 0.03, `square`, 0);
+      } else if (kind === `victory`) {
+        playTone(523, 0.09, `square`, 0);
+        playTone(659, 0.09, `square`, 0.09);
+        playTone(784, 0.09, `square`, 0.18);
+        playTone(1046, 0.25, `square`, 0.27);
+      }
+    }
+
+    function shuffleIds() {
+      const ids = QUESTION_BANK.map(function (q) { return q.id; });
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = ids[i];
+        ids[i] = ids[j];
+        ids[j] = tmp;
+      }
+      return ids;
+    }
+
+    function getQuestionById(id) {
+      for (let i = 0; i < QUESTION_BANK.length; i++) {
+        if (QUESTION_BANK[i].id === id) return QUESTION_BANK[i];
+      }
+      return QUESTION_BANK[0];
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Persist safely
+      }
+    }
+
+    function showScreen(screenId) {
+      const screens = document.querySelectorAll(`.screen`);
+      screens.forEach(function (el) {
+        el.classList.remove(`is-active`);
+      });
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add(`is-active`);
+    }
+
+    function toggleSfx() {
+      appState.sfxEnabled = !appState.sfxEnabled;
+      updateSfxButton();
+      if (appState.sfxEnabled) playTone(660, 0.06, `square`, 0);
+      persistState();
+    }
+
+    function updateSfxButton() {
+      const btn = document.getElementById(`sfx-toggle-btn`);
+      const lbl = document.getElementById(`sfx-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.sfxEnabled ? `true` : `false`);
+      if (lbl) lbl.textContent = appState.sfxEnabled ? `SFX: ON` : `SFX: OFF`;
+    }
+
+    function selectPace(seconds) {
+      appState.paceSeconds = seconds;
+      const buttons = document.querySelectorAll(`.pace-btn`);
+      buttons.forEach(function (btn) {
+        const val = Number(btn.getAttribute(`data-pace`));
+        btn.setAttribute(`aria-pressed`, val === seconds ? `true` : `false`);
+      });
+      playTone(520, 0.05, `square`, 0);
+      persistState();
+    }
+
+    function renderHome() {
+      const hs = document.getElementById(`home-high-score`);
+      const ts = document.getElementById(`home-total-score`);
+      const bs = document.getElementById(`home-best-streak`);
+      const rp = document.getElementById(`home-runs-played`);
+      const mc = document.getElementById(`home-mastered-count`);
+      const dots = document.getElementById(`mastery-dots`);
+      const startBtn = document.getElementById(`start-game-btn`);
+      const resumeNote = document.getElementById(`home-resume-note`);
+
+      if (hs) hs.textContent = String(appState.lifetime.highScore);
+      if (ts) ts.textContent = String(appState.lifetime.totalScore);
+      if (bs) bs.textContent = appState.lifetime.bestStreak + `x`;
+      if (rp) rp.textContent = String(appState.lifetime.runsPlayed);
+      if (mc) mc.textContent = appState.lifetime.masteredIds.length + ` / 15`;
+
+      if (dots) {
+        dots.innerHTML = ``;
+        QUESTION_BANK.forEach(function (q, idx) {
+          const dot = document.createElement(`div`);
+          const cleared = appState.lifetime.masteredIds.indexOf(q.id) !== -1;
+          dot.className = `mastery-dot` + (cleared ? ` is-cleared` : ``);
+          dot.textContent = String(idx + 1).padStart(2, `0`);
+          dot.title = cleared ? `Question ${q.id}: Mastered` : `Question ${q.id}: Not yet mastered`;
+          dots.appendChild(dot);
+        });
+      }
+
+      const paceBtns = document.querySelectorAll(`.pace-btn`);
+      paceBtns.forEach(function (btn) {
+        const val = Number(btn.getAttribute(`data-pace`));
+        btn.setAttribute(`aria-pressed`, val === appState.paceSeconds ? `true` : `false`);
+      });
+
+      if (appState.activeRun && !appState.activeRun.completed) {
+        const stageNum = appState.activeRun.currentIndex + 1;
+        if (startBtn) startBtn.textContent = `RESUME STAGE ${stageNum} / 15 →`;
+        if (resumeNote) {
+          resumeNote.textContent = `SAVED RUN ACTIVE · ${appState.activeRun.score} PTS · ${appState.activeRun.health} HP`;
+        }
+      } else {
+        if (startBtn) startBtn.textContent = `START CABINET RUN →`;
+        if (resumeNote) resumeNote.textContent = ``;
+      }
+    }
+
+    function createFreshRun() {
+      return {
+        order: shuffleIds(),
+        currentIndex: 0,
+        score: 0,
+        health: MAX_HEALTH,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        paceSeconds: appState.paceSeconds || 25,
+        stageAnswered: false,
+        lastSelectedIndex: null,
+        lastTimedOut: false,
+        lastPointsAwarded: 0,
+        completed: false,
+        history: []
+      };
+    }
+
+    function startOrResumeGame() {
+      if (!appState.activeRun || appState.activeRun.completed) {
+        appState.activeRun = createFreshRun();
+        persistState();
+      }
+      playSfx(`start`);
+      showScreen(`screen-play`);
+      renderStage();
+    }
+
+    function startNewRun() {
+      appState.activeRun = createFreshRun();
+      persistState();
+      playSfx(`start`);
+      showScreen(`screen-play`);
+      renderStage();
+    }
+
+    function goHome() {
+      stopTimer();
+      renderHome();
+      showScreen(`screen-home`);
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      const run = appState.activeRun;
+      if (!run || run.stageAnswered) return;
+
+      timeRemaining = run.paceSeconds;
+      updateTimerDisplay();
+
+      timerInterval = setInterval(function () {
+        if (!appState.activeRun || appState.activeRun.stageAnswered) {
+          stopTimer();
+          return;
+        }
+        timeRemaining -= 1;
+        updateTimerDisplay();
+
+        if (timeRemaining > 0 && timeRemaining <= 5) {
+          playSfx(`tick`);
+        }
+
+        if (timeRemaining <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const run = appState.activeRun;
+      if (!run) return;
+      const timerEl = document.getElementById(`hud-timer`);
+      const fillEl = document.getElementById(`hud-timer-fill`);
+
+      const ratio = Math.max(0, Math.min(1, timeRemaining / run.paceSeconds));
+      if (timerEl) {
+        timerEl.textContent = `${Math.max(0, timeRemaining)}s`;
+        timerEl.className = `hud-value`;
+        if (timeRemaining <= 5) {
+          timerEl.classList.add(`is-danger`);
+        } else if (timeRemaining <= 10) {
+          timerEl.classList.add(`is-warn`);
+        } else {
+          timerEl.classList.add(`is-cyan`);
+        }
+      }
+      if (fillEl) {
+        fillEl.style.transform = `scaleX(${ratio})`;
+        fillEl.className = `timer-fill`;
+        if (timeRemaining <= 5) {
+          fillEl.classList.add(`is-danger`);
+        } else if (timeRemaining <= 10) {
+          fillEl.classList.add(`is-warn`);
+        }
+      }
+    }
+
+    function renderHearts(health) {
+      const container = document.getElementById(`hud-hearts`);
+      const hpText = document.getElementById(`hud-hp-text`);
+      if (!container) return;
+      container.innerHTML = ``;
+      container.setAttribute(`aria-label`, `${health} of ${MAX_HEALTH} shield hearts remaining`);
+      for (let i = 0; i < MAX_HEALTH; i++) {
+        const lost = i >= health;
+        const svg = document.createElementNS(`http://www.w3.org/2000/svg`, `svg`);
+        svg.setAttribute(`viewBox`, `0 0 16 14`);
+        svg.setAttribute(`fill`, `currentColor`);
+        svg.setAttribute(`aria-hidden`, `true`);
+        svg.setAttribute(`class`, `pixel-heart` + (lost ? ` is-lost` : ``));
+        svg.innerHTML = `<rect x="2" y="1" width="4" height="2"/><rect x="10" y="1" width="4" height="2"/><rect x="1" y="3" width="6" height="3"/><rect x="9" y="3" width="6" height="3"/><rect x="6" y="3" width="4" height="3"/><rect x="2" y="6" width="12" height="2"/><rect x="4" y="8" width="8" height="2"/><rect x="6" y="10" width="4" height="2"/><rect x="7" y="12" width="2" height="1"/>`;
+        container.appendChild(svg);
+      }
+      if (hpText) hpText.textContent = `${health} / ${MAX_HEALTH} HP`;
+    }
+
+    function renderHud() {
+      const run = appState.activeRun;
+      if (!run) return;
+
+      const scoreEl = document.getElementById(`hud-score`);
+      const bestEl = document.getElementById(`hud-best`);
+      const stageEl = document.getElementById(`hud-stage`);
+      const accEl = document.getElementById(`hud-accuracy`);
+      const streakEl = document.getElementById(`hud-streak`);
+
+      if (scoreEl) scoreEl.textContent = String(run.score).padStart(4, `0`);
+      const displayBest = Math.max(appState.lifetime.highScore, run.score);
+      if (bestEl) bestEl.textContent = `BEST: ` + String(displayBest).padStart(4, `0`);
+      if (stageEl) stageEl.textContent = String(run.currentIndex + 1).padStart(2, `0`) + ` / 15`;
+      if (accEl) accEl.textContent = `${run.correctCount} CORRECT`;
+      if (streakEl) streakEl.textContent = `${run.streak}x`;
+
+      renderHearts(run.health);
+    }
+
+    function renderStage() {
+      const run = appState.activeRun;
+      if (!run) return;
+      const qId = run.order[run.currentIndex];
+      const q = getQuestionById(qId);
+
+      renderHud();
+
+      const tierBadge = document.getElementById(`stage-tier-badge`);
+      if (tierBadge) {
+        tierBadge.textContent = q.tier;
+        tierBadge.className = `tier-badge` + (q.id >= 11 ? ` is-hard` : ``);
+      }
+
+      const qText = document.getElementById(`stage-question-text`);
+      if (qText) qText.textContent = q.question;
+
+      const optionsContainer = document.getElementById(`options-container`);
+      if (optionsContainer) {
+        optionsContainer.innerHTML = ``;
+        q.options.forEach(function (optText, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.setAttribute(`data-index`, String(idx));
+          btn.onclick = function () { submitAnswer(idx); };
+
+          const keySpan = document.createElement(`span`);
+          keySpan.className = `option-key`;
+          keySpan.textContent = OPTION_LETTERS[idx];
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = optText;
+
+          const statusSpan = document.createElement(`span`);
+          statusSpan.className = `option-status`;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+          btn.appendChild(statusSpan);
+          optionsContainer.appendChild(btn);
+        });
+      }
+
+      const fbPanel = document.getElementById(`feedback-panel`);
+      if (fbPanel) {
+        fbPanel.className = `feedback-panel`;
+      }
+
+      if (run.stageAnswered) {
+        timeRemaining = 0;
+        updateTimerDisplay();
+        applyAnsweredVisuals(q, run.lastSelectedIndex, run.lastTimedOut, run.lastPointsAwarded);
+      } else {
+        startTimer();
+      }
+    }
+
+    function submitAnswer(selectedIndex) {
+      const run = appState.activeRun;
+      if (!run || run.stageAnswered) return;
+      stopTimer();
+
+      const q = getQuestionById(run.order[run.currentIndex]);
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      run.stageAnswered = true;
+      run.lastSelectedIndex = selectedIndex;
+      run.lastTimedOut = false;
+
+      let pointsAwarded = 0;
+      if (isCorrect) {
+        run.streak += 1;
+        if (run.streak > run.maxStreak) run.maxStreak = run.streak;
+        if (run.streak > appState.lifetime.bestStreak) appState.lifetime.bestStreak = run.streak;
+
+        const speedBonus = Math.max(0, timeRemaining) * 4;
+        const streakBonus = Math.max(0, run.streak - 1) * 25;
+        pointsAwarded = 100 + speedBonus + streakBonus;
+
+        run.score += pointsAwarded;
+        run.correctCount += 1;
+
+        appState.lifetime.totalScore += pointsAwarded;
+        if (run.score > appState.lifetime.highScore) {
+          appState.lifetime.highScore = run.score;
+        }
+        if (appState.lifetime.masteredIds.indexOf(q.id) === -1) {
+          appState.lifetime.masteredIds.push(q.id);
+        }
+        playSfx(`correct`);
+      } else {
+        run.streak = 0;
+        run.health = Math.max(0, run.health - 1);
+        playSfx(`wrong`);
+      }
+
+      run.lastPointsAwarded = pointsAwarded;
+      run.history.push({
+        questionId: q.id,
+        question: q.question,
+        selectedText: q.options[selectedIndex],
+        correctLetter: OPTION_LETTERS[q.correctIndex],
+        correctText: q.options[q.correctIndex],
+        explanation: q.explanation,
+        isCorrect: isCorrect,
+        timedOut: false,
+        points: pointsAwarded
+      });
+
+      renderHud();
+      applyAnsweredVisuals(q, selectedIndex, false, pointsAwarded);
+      persistState();
+    }
+
+    function handleTimeout() {
+      const run = appState.activeRun;
+      if (!run || run.stageAnswered) return;
+
+      const q = getQuestionById(run.order[run.currentIndex]);
+      run.stageAnswered = true;
+      run.lastSelectedIndex = null;
+      run.lastTimedOut = true;
+      run.lastPointsAwarded = 0;
+      run.streak = 0;
+      run.health = Math.max(0, run.health - 1);
+
+      playSfx(`wrong`);
+
+      run.history.push({
+        questionId: q.id,
+        question: q.question,
+        selectedText: `Timed Out (No Answer)`,
+        correctLetter: OPTION_LETTERS[q.correctIndex],
+        correctText: q.options[q.correctIndex],
+        explanation: q.explanation,
+        isCorrect: false,
+        timedOut: true,
+        points: 0
+      });
+
+      renderHud();
+      applyAnsweredVisuals(q, null, true, 0);
+      persistState();
+    }
+
+    function applyAnsweredVisuals(q, selectedIndex, timedOut, pointsAwarded) {
+      const run = appState.activeRun;
+      const buttons = document.querySelectorAll(`#options-container .option-btn`);
+      const isCorrect = !timedOut && selectedIndex === q.correctIndex;
+
+      buttons.forEach(function (btn) {
+        btn.disabled = true;
+        const idx = Number(btn.getAttribute(`data-index`));
+        const statusEl = btn.querySelector(`.option-status`);
+        if (idx === q.correctIndex) {
+          btn.classList.add(`is-correct`);
+          if (statusEl) statusEl.textContent = `CORRECT ANSWER`;
+        } else if (!timedOut && idx === selectedIndex) {
+          btn.classList.add(`is-wrong`);
+          if (statusEl) statusEl.textContent = `YOUR CHOICE`;
+        } else {
+          btn.classList.add(`is-dimmed`);
+        }
+      });
+
+      const fbPanel = document.getElementById(`feedback-panel`);
+      const verdictEl = document.getElementById(`feedback-verdict`);
+      const pointsEl = document.getElementById(`feedback-points`);
+      const calloutEl = document.getElementById(`correct-answer-callout`);
+      const ansTextEl = document.getElementById(`correct-answer-text`);
+      const expEl = document.getElementById(`feedback-explanation`);
+      const nextBtn = document.getElementById(`next-stage-btn`);
+
+      if (fbPanel) {
+        fbPanel.className = `feedback-panel is-visible ` + (isCorrect ? `is-right` : `is-wrong`);
+      }
+
+      if (verdictEl) {
+        verdictEl.className = `feedback-verdict ` + (isCorrect ? `is-right` : `is-wrong`);
+        if (isCorrect) {
+          verdictEl.textContent = `STAGE CLEARED!`;
+        } else if (timedOut) {
+          verdictEl.textContent = `TIME EXPIRED — SHIELD -1 HP`;
+        } else {
+          verdictEl.textContent = `INCORRECT — SHIELD -1 HP`;
+        }
+      }
+
+      if (pointsEl) {
+        pointsEl.textContent = isCorrect ? `+${pointsAwarded} PTS` : `0 PTS`;
+      }
+
+      if (calloutEl && ansTextEl) {
+        ansTextEl.textContent = `${OPTION_LETTERS[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+        calloutEl.style.display = `block`;
+      }
+
+      if (expEl) {
+        expEl.textContent = q.explanation;
+      }
+
+      if (nextBtn && run) {
+        const isFinal = run.health <= 0 || run.currentIndex >= run.order.length - 1;
+        nextBtn.textContent = isFinal ? `VIEW FINAL DEBRIEF →` : `NEXT STAGE →`;
+      }
+    }
+
+    function advanceStage() {
+      const run = appState.activeRun;
+      if (!run || !run.stageAnswered) return;
+
+      const isOutOfHealth = run.health <= 0;
+      const isLastQuestion = run.currentIndex >= run.order.length - 1;
+
+      if (isOutOfHealth || isLastQuestion) {
+        finishRun();
+        return;
+      }
+
+      run.currentIndex += 1;
+      run.stageAnswered = false;
+      run.lastSelectedIndex = null;
+      run.lastTimedOut = false;
+      run.lastPointsAwarded = 0;
+
+      persistState();
+      renderStage();
+    }
+
+    function finishRun() {
+      stopTimer();
+      const run = appState.activeRun;
+      if (!run) return;
+
+      run.completed = true;
+      appState.lifetime.runsPlayed += 1;
+      appState.lastCompletedRun = run;
+
+      if (run.health > 0) {
+        playSfx(`victory`);
+      }
+
+      persistState();
+      renderSummary(run);
+      showScreen(`screen-summary`);
+    }
+
+    function computeRank(correctCount, survived) {
+      if (!survived && correctCount < 5) return { letter: `D`, title: `GRID ROOKIE` };
+      if (!survived) return { letter: `C`, title: `ENERGY SCOUT` };
+      if (correctCount >= 14) return { letter: `S`, title: `CARBON GUARDIAN` };
+      if (correctCount >= 12) return { letter: `A`, title: `GRID SPECIALIST` };
+      if (correctCount >= 9) return { letter: `B`, title: `ECO OPERATOR` };
+      return { letter: `C`, title: `ENERGY SCOUT` };
+    }
+
+    function renderSummary(run) {
+      const survived = run.health > 0;
+      const rank = computeRank(run.correctCount, survived);
+
+      const kickerEl = document.getElementById(`summary-kicker`);
+      const headingEl = document.getElementById(`summary-heading`);
+      const subEl = document.getElementById(`summary-subtitle`);
+      const rankEl = document.getElementById(`summary-rank`);
+      const rankTitleEl = document.getElementById(`summary-rank-title`);
+      const scoreEl = document.getElementById(`summary-score`);
+      const accEl = document.getElementById(`summary-accuracy`);
+      const streakEl = document.getElementById(`summary-streak`);
+      const highEl = document.getElementById(`summary-high-score`);
+      const logEl = document.getElementById(`summary-review-log`);
+
+      if (kickerEl) kickerEl.textContent = survived ? `ALL 15 STAGES CLEARED` : `GAME OVER · SHIELDS DEPLETED`;
+      if (headingEl) headingEl.textContent = survived ? `Cabinet Victory!` : `Cabinet Shutdown`;
+      if (subEl) {
+        subEl.textContent = survived
+          ? `You completed all 15 digital carbon stages with ${run.health} Shield HP remaining. Review your full diagnostic log below or start a new shuffled run.`
+          : `Your shields reached 0 HP on Stage ${run.currentIndex + 1}. Review the missed explanations below, then play another run to climb the high score table.`;
+      }
+      if (rankEl) rankEl.textContent = rank.letter;
+      if (rankTitleEl) rankTitleEl.textContent = rank.title;
+      if (scoreEl) scoreEl.textContent = String(run.score);
+      if (accEl) accEl.textContent = `${run.correctCount} / ${run.history.length}`;
+      if (streakEl) streakEl.textContent = `${run.maxStreak}x`;
+      if (highEl) highEl.textContent = String(appState.lifetime.highScore);
+
+      if (logEl) {
+        logEl.innerHTML = ``;
+        run.history.forEach(function (entry, idx) {
+          const item = document.createElement(`div`);
+          item.className = `review-item` + (entry.isCorrect ? `` : ` is-missed`);
+
+          const top = document.createElement(`div`);
+          top.className = `review-top`;
+
+          const stageTag = document.createElement(`span`);
+          stageTag.className = `stat-label`;
+          stageTag.style.margin = `0`;
+          stageTag.textContent = `STAGE ${String(idx + 1).padStart(2, `0`)} · ` +
+            (entry.isCorrect ? `CLEARED (+${entry.points} PTS)` : (entry.timedOut ? `TIMED OUT` : `MISSED`));
+
+          top.appendChild(stageTag);
+
+          const qP = document.createElement(`p`);
+          qP.className = `review-q`;
+          qP.textContent = entry.question;
+
+          const ansP = document.createElement(`p`);
+          ansP.className = `review-ans`;
+          ansP.textContent = `Correct Answer (${entry.correctLetter}): ${entry.correctText}`;
+
+          const expP = document.createElement(`p`);
+          expP.className = `review-exp`;
+          expP.textContent = entry.explanation;
+
+          item.appendChild(top);
+          item.appendChild(qP);
+          item.appendChild(ansP);
+          item.appendChild(expP);
+          logEl.appendChild(item);
+        });
+      }
+    }
+
+    function exportRunCsv() {
+      const run = appState.lastCompletedRun || appState.activeRun;
+      if (!run || !run.history || !run.history.length) return;
+
+      const escapeCsv = function (val) {
+        const s = String(val || ``).replace(/"/g, `""`);
+        return `"${s}"`;
+      };
+
+      const rows = [
+        [`Stage`, `Result`, `Points`, `Question`, `Your Choice`, `Correct Answer`, `Explanation`].join(`,`)
+      ];
+      run.history.forEach(function (item, idx) {
+        rows.push([
+          idx + 1,
+          item.isCorrect ? `Correct` : (item.timedOut ? `Timed Out` : `Incorrect`),
+          item.points,
+          escapeCsv(item.question),
+          escapeCsv(item.selectedText),
+          escapeCsv(`${item.correctLetter}. ${item.correctText}`),
+          escapeCsv(item.explanation)
+        ].join(`,`));
+      });
+
+      const csvContent = rows.join(`\n`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: csvContent,
+            contentType: `text/csv`,
+            encoding: `UTF-8`,
+            filename: `eco-quiz-cabinet-log.csv`
+          });
+        }
+      } catch (e) {
+        // Ignore if download shim unavailable
+      }
+    }
+
+    function handleKeyboard(event) {
+      const playScreen = document.getElementById(`screen-play`);
+      if (!playScreen || !playScreen.classList.contains(`is-active`)) return;
+      const run = appState.activeRun;
+      if (!run) return;
+
+      const key = event.key.toUpperCase();
+      if (!run.stageAnswered) {
+        if (key === `1` || key === `A`) submitAnswer(0);
+        else if (key === `2` || key === `B`) submitAnswer(1);
+        else if (key === `3` || key === `C`) submitAnswer(2);
+        else if (key === `4` || key === `D`) submitAnswer(3);
+      } else if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        advanceStage();
+      }
+    }
+
+    async function initApp() {
+      document.addEventListener(`keydown`, handleKeyboard);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.sfxEnabled === `boolean`) appState.sfxEnabled = saved.sfxEnabled;
+            if (typeof saved.paceSeconds === `number`) appState.paceSeconds = saved.paceSeconds;
+            if (saved.lifetime && typeof saved.lifetime === `object`) {
+              appState.lifetime.highScore = Number(saved.lifetime.highScore) || 0;
+              appState.lifetime.totalScore = Number(saved.lifetime.totalScore) || 0;
+              appState.lifetime.bestStreak = Number(saved.lifetime.bestStreak) || 0;
+              appState.lifetime.runsPlayed = Number(saved.lifetime.runsPlayed) || 0;
+              appState.lifetime.masteredIds = Array.isArray(saved.lifetime.masteredIds)
+                ? saved.lifetime.masteredIds
+                : [];
+            }
+            if (saved.activeRun && typeof saved.activeRun === `object` && !saved.activeRun.completed) {
+              appState.activeRun = saved.activeRun;
+            }
+            if (saved.lastCompletedRun && typeof saved.lastCompletedRun === `object`) {
+              appState.lastCompletedRun = saved.lastCompletedRun;
+            }
+          }
+        }
+      } catch (e) {
+        // Use clean initial state
+      }
+
+      updateSfxButton();
+      renderHome();
+      showScreen(`screen-home`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore if outside host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
